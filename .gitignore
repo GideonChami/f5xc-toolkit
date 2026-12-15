@@ -1,0 +1,7 @@
+config.json
+data/
+input/
+*.xml
+*.token
+*.pem
+*.zip

@@ -1,0 +1,18 @@
+{
+  "loadBalancer": "app1-external-lb",
+  "rateLimit": {
+    "rate_limiter": {
+      "unit": "MINUTE",
+      "total_number": 400,
+      "burst_multiplier": 1,
+      "period_multiplier": 1,
+      "action_block": {
+        "seconds": {
+          "duration": 10
+        }
+      }
+    },
+    "no_ip_allowed_list": {},
+    "no_policies": {}
+  }
+}

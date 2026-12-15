@@ -1,0 +1,11 @@
+{
+  "loadBalancer": "app1-external-lb",
+  "expectCurrentChain": [
+    "allowed-countries"
+  ],
+  "keepAllExisting": true,
+  "chain": [
+    "allow-monitoring-ip",
+    "allowed-countries"
+  ]
+}

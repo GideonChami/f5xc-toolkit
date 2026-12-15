@@ -1,0 +1,7 @@
+{
+  "removeIp": "192.0.2.10",
+  "originPools": [
+    "app1-public-ip-origin-pool",
+    "app2-public-ip-origin-pool"
+  ]
+}

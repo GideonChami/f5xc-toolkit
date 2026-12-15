@@ -1,0 +1,20 @@
+{
+  "loadBalancer": "app1-external-lb",
+  "expectCurrentChain": [
+    "old-country-policy"
+  ],
+  "countryPolicy": {
+    "name": "app1-countries",
+    "description": "Allowed source countries for app1-external-lb",
+    "countries": [
+      "CA",
+      "DE",
+      "GB",
+      "NL",
+      "US"
+    ]
+  },
+  "chain": [
+    "app1-countries"
+  ]
+}

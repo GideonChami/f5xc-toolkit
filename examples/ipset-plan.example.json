@@ -1,0 +1,17 @@
+{
+  "ipPrefixSet": "app1-allowed-ips",
+  "description": "Partner changes: add two new addresses, drop one that was entered by mistake",
+  "add": [
+    {
+      "prefix": "192.0.2.20/32",
+      "description": "Partner A - new node"
+    },
+    {
+      "prefix": "198.51.100.44/32",
+      "description": "Partner B - new node"
+    }
+  ],
+  "remove": [
+    "192.0.2.99/32"
+  ]
+}

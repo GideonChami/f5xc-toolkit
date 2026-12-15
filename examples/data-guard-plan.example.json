@@ -1,0 +1,7 @@
+{
+  "removeRuleName": "global-dlp-protection",
+  "loadBalancers": [
+    "app1-external-lb",
+    "app2-external-lb"
+  ]
+}

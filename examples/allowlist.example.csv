@@ -1,0 +1,5 @@
+Prefix,Description,Action,Note
+192.0.2.10/32,Partner A,KEEP,
+198.51.100.0/28,Partner B range,KEEP,
+203.0.113.99/32,Old vendor,REMOVE,contract ended
+192.0.2.77/32,Unknown source,CONFIRM,ask the owner

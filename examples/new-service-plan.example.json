@@ -1,0 +1,50 @@
+{
+  "service": "newsvc",
+  "domain": "newsvc.example.com",
+  "description": "Example service created by cloning an existing reference service",
+  "origin": {
+    "ip": "192.0.2.30",
+    "port": 443
+  },
+  "healthCheck": {
+    "name": "hc-https-newsvc",
+    "path": "/health",
+    "expectedStatusCodes": [
+      "200"
+    ]
+  },
+  "ipPrefixSet": {
+    "name": "newsvc-allowed-ips",
+    "description": "Source IPs allowed to call newsvc.example.com",
+    "prefixes": [
+      {
+        "prefix": "198.51.100.10/32",
+        "description": "Partner A"
+      },
+      {
+        "prefix": "198.51.100.11/32",
+        "description": "Partner A (second node)"
+      }
+    ]
+  },
+  "servicePolicy": {
+    "name": "allow-suppliers-newsvc",
+    "description": "newsvc: allow office and partner, default deny",
+    "prefixSets": [
+      "office-ips",
+      "newsvc-allowed-ips"
+    ]
+  },
+  "externalChainBefore": [
+    "allow-monitoring-ip"
+  ],
+  "wafPolicy": "default-firewall-policy",
+  "createInternal": true,
+  "internalVip": "10.0.0.50",
+  "references": {
+    "publicPool": "refsvc-public-ip-origin-pool",
+    "privatePool": "refsvc-private-ip-origin-pool",
+    "externalLb": "refsvc-external-lb",
+    "internalLb": "refsvc-internal-lb"
+  }
+}

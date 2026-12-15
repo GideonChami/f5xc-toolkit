@@ -1,0 +1,16 @@
+{
+  "loadBalancer": "app1-external-lb",
+  "appFirewall": {
+    "name": "app1-firewall-policy-blocking",
+    "description": "Dedicated BLOCKING WAF policy for app1-external-lb",
+    "spec": {
+      "blocking": {},
+      "default_detection_settings": {},
+      "default_bot_setting": {},
+      "allow_all_response_codes": {},
+      "default_anonymization": {},
+      "use_default_blocking_page": {},
+      "disable_ai_enhancements": {}
+    }
+  }
+}

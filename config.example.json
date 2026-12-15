@@ -1,0 +1,9 @@
+{
+  "tenantShortName": "your-tenant",
+  "tenantId": "your-tenant-xxxxxxxx",
+  "defaultNamespace": "default",
+  "consoleUrl": "https://your-tenant.console.ves.volterra.io",
+  "credentialsPath": "%USERPROFILE%\\.f5-audit\\credentials.xml",
+  "criticalLBs": [ "payments-external-lb" ],
+  "focusOrigins": [ "192.0.2.10" ]
+}

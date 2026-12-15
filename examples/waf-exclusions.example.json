@@ -1,0 +1,75 @@
+[
+  {
+    "metadata": {
+      "name": "app1-upload-filetype",
+      "description": "Allow .cgi file type on one endpoint (violation VIOL_FILETYPE)",
+      "disable": false
+    },
+    "any_domain": {},
+    "path_regex": "^/cgi-bin/Upload\\.cgi/?$",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "app_firewall_detection_control": {
+      "exclude_signature_contexts": [],
+      "exclude_violation_contexts": [
+        {
+          "exclude_violation": "VIOL_FILETYPE",
+          "context": "CONTEXT_REQUEST",
+          "context_name": ""
+        }
+      ],
+      "exclude_attack_type_contexts": [],
+      "exclude_bot_name_contexts": []
+    }
+  },
+  {
+    "metadata": {
+      "name": "app1-xml-api-malformed",
+      "description": "XML API sends a non-standard body (violation VIOL_XML_MALFORMED)",
+      "disable": false
+    },
+    "any_domain": {},
+    "path_regex": "^/api/Xml/?$",
+    "methods": [
+      "POST"
+    ],
+    "app_firewall_detection_control": {
+      "exclude_signature_contexts": [],
+      "exclude_violation_contexts": [
+        {
+          "exclude_violation": "VIOL_XML_MALFORMED",
+          "context": "CONTEXT_BODY",
+          "context_name": ""
+        }
+      ],
+      "exclude_attack_type_contexts": [],
+      "exclude_bot_name_contexts": []
+    }
+  },
+  {
+    "metadata": {
+      "name": "app1-redirect-param-signature",
+      "description": "Signature false positive on one parameter (replace the signature id with the one from your events)",
+      "disable": false
+    },
+    "exact_value": "app1.example.com",
+    "path_prefix": "/booking/",
+    "methods": [
+      "POST"
+    ],
+    "app_firewall_detection_control": {
+      "exclude_signature_contexts": [
+        {
+          "signature_id": 200000001,
+          "context": "CONTEXT_PARAMETER",
+          "context_name": "returnUrl"
+        }
+      ],
+      "exclude_violation_contexts": [],
+      "exclude_attack_type_contexts": [],
+      "exclude_bot_name_contexts": []
+    }
+  }
+]

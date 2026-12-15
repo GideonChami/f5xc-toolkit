@@ -1,0 +1,31 @@
+{
+  "loadBalancer": "app1-external-lb",
+  "ipPrefixSet": {
+    "name": "app1-inbound-ips",
+    "description": "Known inbound sources for app1-external-lb",
+    "prefixes": [
+      {
+        "prefix": "192.0.2.10/32",
+        "description": "Partner A"
+      },
+      {
+        "prefix": "198.51.100.0/28",
+        "description": "Partner B (range)"
+      },
+      {
+        "prefix": "203.0.113.25/32",
+        "description": "Office"
+      }
+    ]
+  },
+  "servicePolicy": {
+    "name": "app1-inbound-allow",
+    "description": "app1-external-lb inbound allow list"
+  },
+  "chain": [
+    "allow-office-ip-only",
+    "app1-inbound-allow",
+    "allow-monitoring-ip",
+    "allowed-countries"
+  ]
+}
